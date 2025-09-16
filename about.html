@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/png" href="images/gallery/kitau_yellow_black.png" />
+    <title>Kitau Photography | About</title>
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* About Page Specific Styles */
+        .about-hero {
+            position: relative;
+            height: 60vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7));
+            z-index: 1;
+        }
+        
+        .about-hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: fadeInUp 2s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .about-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .about-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .about-hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+        
+        .about-page {
+            padding: 5rem 0;
+        }
+        
+        .about-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .about-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .about-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+        }
+        
+        .about-content {
+            display: flex;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.9s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+            transition: transform 1.3s ease;
+        }
+        
+        .photo-collage {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            height: 200px;
+            margin: 4rem 0;
+            transition: 0.8s ease-out;
+            border-radius: 4px;
+        }
+        
+        .photo-collage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.9s ease;
+        }
+        
+        .photo-collage img:hover {
+            transform: scale(1.05);
+            z-index: 1;
+            transition: 1.3s ease-in-out;
+        }
+        
+        .studio-link {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.8rem 2rem;
+            background: var(--primary);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .studio-link:hover {
+            background: var(--black);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .team-section {
+            margin-top: 5rem;
+        }
+        
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .team-member {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .team-member-image {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .team-member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .team-member:hover .team-member-image img {
+            transform: scale(1.1);
+        }
+        
+        .team-member-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .team-member-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+        
+        .team-member-info p {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .team-member-info .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .team-member-info .social-links a {
+            color: #555;
+            transition: color 0.3s ease;
+        }
+        
+        .team-member-info .social-links a:hover {
+            color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .photo-collage {
+                grid-template-columns: repeat(3, 1fr);
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="container">
+                <div class="logo-wrapper">
+                    <a class="logo" href="index.html" style="margin-right:300px; "> <strong><img src="images/gallery/Kitau_white.png" alt="" class="navlink-logo"></strong> Kitau Photography</a>
+                </div>
+
+            <ul class="navbar-links">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#studio">Studio</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#work">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="about-hero">
+        <img src="images/Photo-1.jpg" alt="About Kitau Photography" class="about-hero-image">
+        <div class="about-hero-content">
+            <h1>Our Story</h1>
+            <p>Capturing moments, creating memories since 2010</p>
+        </div>
+    </div>
+
+    <section class="about-page">
+        <div class="about-section">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Kitau Photography</h2>
+                    <p>Founded in 2010 by Wilson Gitau, Kitau Photography has grown from a passionate one-man operation to Nairobi's premier photography studio. What began as a simple love for capturing authentic moments has blossomed into a full-service photography business serving clients across East Africa.</p>
+                    <p>Our philosophy is simple: every moment matters. Whether it's the joyous tears at a wedding, the proud smile of a graduate, or the quiet connection between loved ones, we believe these moments deserve to be preserved with artistry and care.</p>
+                    <p>Over the past decade, we've had the privilege of documenting over 500 weddings, countless family portraits, and numerous corporate events. Our work has been featured in local publications and international blogs, but our greatest satisfaction comes from the heartfelt thanks of our clients.</p>
+                </div>
+                <div class="about-image">
+                    <img src="images/CEO.jpg" alt="Kitau Photography Team">
+                </div>
+            </div>
+            
+            <div class="photo-collage">
+                <img src="images/collage-1.jpg" alt="Photography Collage 1">
+                <img src="images/collage-2.jpg" alt="Photography Collage 2">
+                <img src="images/collage-3.jpg" alt="Photography Collage 3">
+                <img src="images/collage-4.jpg" alt="Photography Collage 4">
+                <img src="images/collage-5.jpg" alt="Photography Collage 5">
+            </div>
+            
+            <div class="about-content reverse">
+                <div class="about-image">
+                    <img src="images/studio-1.jpg" alt="Kitau Studio">
+                </div>
+                <div class="about-text">
+                    <h2>Kitau Studio</h2>
+                    <p>Our state-of-the-art studio in Nairobi's creative district is designed to bring your vision to life. With over 2,000 square feet of shooting space, multiple backdrop options, and professional lighting equipment, we can accommodate everything from intimate newborn sessions to full commercial productions.</p>
+                    <p>The studio features:</p>
+                    <ul style="margin-bottom: 1.5rem; color: #555;">
+                        <li>Cyclorama wall for seamless backgrounds</li>
+                        <li>Natural light studio with north-facing windows</li>
+                        <li>Full lighting setup with modifiers</li>
+                        <li>Changing rooms and makeup area</li>
+                        <li>Client lounge with refreshments</li>
+                    </ul>
+                    <p>Whether you're looking for classic portraits, creative conceptual work, or product photography, our studio provides the perfect environment to create stunning images.</p>
+                    <a href="studio.html" class="studio-link">Explore Our Studio</a>
+                </div>
+            </div>
+            
+            <div class="photo-collage">
+                <img src="images/photo-2.jpg" alt="Studio Collage 1">
+                <img src="images/photo-3.jpg" alt="Studio Collage 2">
+                <img src="images/photo-4.jpg" alt="Studio Collage 3">
+                <img src="images/photo-7.jpg" alt="Studio Collage 4">
+                <img src="images/photo-9.jpg" alt="Studio Collage 5">
+            </div>
+
+            <div class="about-content">
+    
+    <div class="about-text">
+        <h2>Kitau Events</h2>
+        <p>Kitau Events is your trusted partner in creating unforgettable experiences. From elegant weddings and corporate gatherings to live concerts and private celebrations, we bring creativity, precision, and passion to every event we manage.</p>
+        <p>Our services include:</p>
+        <ul style="margin-bottom: 1.5rem; color: #555;">
+            <li>Full event planning and coordination</li>
+            <li>Venue design and décor setup</li>
+            <li>Professional sound, stage, and lighting solutions</li>
+            <li>Catering and hospitality management</li>
+            <li>Entertainment booking and guest experience support</li>
+        </ul>
+        <p>Whether you’re hosting an intimate occasion or a large-scale production, Kitau Events ensures your vision comes to life with style and excellence.</p>
+        <a href="events.html" class="studio-link">Discover Kitau Events</a>
+    </div>
+    <div class="about-image">
+        <img src="images/KIT-0841.jpg" alt="Kitau Events">
+    </div>
+</div>
+
+            <div class="photo-collage">
+                <img src="images/photo-2.jpg" alt="Studio Collage 1">
+                <img src="images/photo-3.jpg" alt="Studio Collage 2">
+                <img src="images/photo-4.jpg" alt="Studio Collage 3">
+                <img src="images/photo-7.jpg" alt="Studio Collage 4">
+                <img src="images/photo-9.jpg" alt="Studio Collage 5">
+            </div>
+
+            <div class="team-section">
+                <h2>Meet The Team</h2>
+                <p style="color: #555; margin-bottom: 2rem;">Our talented photographers and support staff bring diverse skills and perspectives to every project, ensuring we can meet any creative challenge.</p>
+                
+                <div class="team-members">
+                    <div class="team-member">
+                        <div class="team-member-image">
+                            <img src="images/Gitau.jpg" alt="Wilson Gitau">
+                        </div>
+                        <div class="team-member-info">
+                            <h3>Wilson Gitau</h3>
+                            <p>Founder & Lead Photographer</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-tiktok"></i></a>
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-member-image">
+                            <img src="images/team-2.jpg" alt="Sarah Mwangi">
+                        </div>
+                        <div class="team-member-info">
+                            <h3>Margaret Gitau</h3>
+                            <p>Make-up and Design</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-tiktok"></i></a>
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-member-image">
+                            <img src="images/team-3.jpg" alt="James Omondi">
+                        </div>
+                        <div class="team-member-info">
+                            <h3>Mary</h3>
+                            <p>Studio Manager</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-tiktok"></i></a>
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-member-image">
+                            <img src="images/team-4.jpg" alt="Grace Wambui">
+                        </div>
+                        <div class="team-member-info">
+                            <h3>Grace Wambui</h3>
+                            <p>Editor & Retoucher</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-tiktok"></i></a>
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+            <footer class="footer">
+                <div class="newsletter">
+                    <div class="container">
+                        <div class="box">
+                            <h2>Sign up to get latest update</h2>
+                            <p>Sign up for our monthly newsletter for the latest
+                                news &amp; articles</p>
+                        </div>
+                        <div class="form">
+                            <form>
+                                <input type="email" name="email"
+                                    placeholder="Enter Email Address" required>
+                                <button>Subscribe Now</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="second-footer">
+                    <div class="container">
+                        <div class="box">
+                            <div class="logo-wrapper" style="margin-left:80px;">
+                                <a class="logo" href="index.html">
+                                    <strong ><img src="images/gallery/Kitau_black_white.png" alt="" ></strong>Kitau Photography </a>
+                            </div>
+                            <div class="text">
+                                <p>Photography inila miss uman saten eliten
+                                    finus vivera alacus miss the drudean seneice
+                                    miss notumane tonec a fermen.</p>
+                            </div>
+                        </div>
+                        <div class="box">
+                            <h3 class="title">Quick Links</h3>
+                            <ul>
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="services.html">Services</a></li>
+                                <li><a href="works.html">Works</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="box">
+                            <h3 class="title">Contact</h3>
+                            <ul>
+                                <li>
+                                    <i class="fa fa-phone"></i>
+                                    <span>
+                                        +254 702 228528
+                                    </span>
+                                </li>
+                                <li>
+                                    <i class="fa fa-at"></i>
+                                    <span>
+                                        info@jackvenilli.com
+                                    </span>
+                                </li>
+                                <li>
+                                    <span>
+                                        Nairoview Plaza,Kihunguro,Kenya
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class=" copyright">
+                    <div class="box">
+                        <p class>Copyright © 2025 by <a href="#">Kitau
+                                Photography</a>. All rights reserved.</p>
+                    </div>
+                    <div class="box">
+                        <ul class="social-icons">
+                            <li><a href="#"><i
+                                        class="fab fa-facebook"></i></a></li>
+                            <li><a href="#"><i
+                                        class="fab fa-tiktok"></i></a></li>
+                            <li><a href="#"><i
+                                        class="fab fa-instagram"></i></a></li>
+                            <li><a href="#"><i
+                                        class="fab fa-tiktok"></i></a></li>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+    <script>
+        // Simple animation for team members as they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        document.querySelectorAll('.team-member').forEach(member => {
+            member.style.opacity = 0;
+            member.style.transform = 'translateY(20px)';
+            member.style.transition = 'all 0.5s ease';
+            observer.observe(member);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/png" href="images/gallery/kitau_yellow_black.png" />
+    <title>Kitau Photography | Gallery</title>
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Gallery Page Specific Styles */
+        .gallery-hero {
+            position: relative;
+            height: 60vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .gallery-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7));
+            z-index: 1;
+        }
+        
+        .gallery-hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: fadeInUp 2s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gallery-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .gallery-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .gallery-hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+        
+        .gallery-page {
+            padding: 5rem 0;
+        }
+        
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .gallery-tab {
+            padding: 0.8rem 2rem;
+            background: transparent;
+            color: var(--black);
+            border: 2px solid var(--primary);
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-tab.active {
+            background: var(--primary);
+            color: var(--black);
+        }
+        
+        .gallery-tab:hover:not(.active) {
+            background: rgba(255, 217, 0, 0.1);
+        }
+        
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .category-tab {
+            padding: 0.6rem 1.5rem;
+            background: #f1f1f1;
+            color: var(--black);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-tab.active {
+            background: var(--primary);
+            color: var(--black);
+        }
+        
+        .category-tab:hover:not(.active) {
+            background: #e1e1e1;
+        }
+        
+        /* Updated Grid Layout */
+        .gallery-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .gallery-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        
+        .photo-item {
+            flex: 1 1 calc(33.333% - 1.5rem);
+            min-width: 250px;
+            max-width: calc(20% - 1.5rem); /* Max 5 items per row */
+        }
+        
+        .video-item {
+            flex: 1 1 calc(25% - 1.5rem);
+            min-width: 250px;
+            max-width: calc(25% - 1.5rem); /* Max 4 items per row */
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            background: #f5f5f5;
+        }
+        
+        .gallery-item img,
+        .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img,
+        .gallery-item:hover video {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+        
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+        
+        .item-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            color: white;
+            z-index: 2;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        }
+        
+        .gallery-item:hover .item-info {
+            transform: translateY(0);
+        }
+        
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        
+        .item-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        .item-actions {
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.3s ease, bottom 0.3s ease;
+        }
+        
+        .gallery-item:hover .item-actions {
+            opacity: 1;
+            bottom: 80px;
+        }
+        
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.2);
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn.download {
+            background: var(--primary);
+            color: var(--black);
+        }
+        
+        .action-btn.loved {
+            color: #ff4d4d;
+        }
+        
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .action-btn.love:hover {
+            color: #ff4d4d;
+        }
+        
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ripple:after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform .5s, opacity 1s;
+        }
+        
+        .ripple.loved:after {
+            background-image: radial-gradient(circle, #ff4d4d 10%, transparent 10.01%);
+        }
+        
+        .ripple:active:after {
+            transform: scale(0, 0);
+            opacity: .3;
+            transition: 0s;
+        }
+        
+        .video-preview {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+        
+        .gallery-item:hover .video-preview {
+            opacity: 1;
+        }
+        
+        /* Pagination Styles */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 3rem 0;
+            gap: 1rem;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            color: var(--black);
+            border: 2px solid var(--black);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .page-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--black);
+        }
+        
+        .page-btn:not(.active):hover {
+            background: rgba(0,0,0,0.1);
+        }
+        
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .page-nav {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            color: var(--black);
+            border: 2px solid var(--black);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .page-nav:hover:not(.disabled) {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--black);
+        }
+        
+        .page-nav.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Lightbox Styles */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .lightbox-content {
+            position: relative;
+            width: 80%;
+            max-width: 1200px;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .lightbox-content img,
+        .lightbox-content video {
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 20px;
+            z-index: 2;
+        }
+        
+        .lightbox-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lightbox-btn:hover {
+            background: var(--primary);
+            color: var(--black);
+        }
+        
+        .lightbox-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .lightbox-actions {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 1rem;
+            z-index: 2;
+        }
+        
+        .lightbox-info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            z-index: 2;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        .lightbox-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .lightbox-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+        
+        .lightbox-close:hover {
+            background: var(--primary);
+            color: var(--black);
+        }
+        
+        /* Placeholder Styles */
+        .media-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #e0e0e0;
+            color: #777;
+        }
+        
+        .media-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .gallery-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .photo-item,
+            .video-item {
+                flex: 1 1 calc(50% - 1rem);
+                min-width: 150px;
+                max-width: calc(50% - 1rem);
+            }
+            
+            .lightbox-content {
+                width: 95%;
+                height: 70vh;
+            }
+            
+            .lightbox-btn {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+            <div class="container">
+                <div class="logo-wrapper">
+                    <a class="logo" href="index.html" style="margin-right:300px; "> <strong><img src="images/gallery/Kitau_white.png" alt="" class="navlink-logo"></strong> Kitau Photography</a>
+                </div>
+
+            <ul class="navbar-links">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#studio">Studio</a></li>
+                <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="gallery-hero">
+        <img src="images/KIT-2528.jpg" alt="Our Gallery" class="gallery-hero-image">
+        <div class="gallery-hero-content">
+            <h1>Our Gallery</h1>
+            <p>Explore our collection of stunning photography and videography</p>
+        </div>
+    </div>
+
+    <section class="gallery-page">
+        <div class="gallery-container">
+            <div class="gallery-tabs">
+                <div class="gallery-tab active" data-tab="photography">Photography</div>
+                <div class="gallery-tab" data-tab="videography">Videography</div>
+            </div>
+            
+            <div id="photography-categories" class="category-tabs">
+                <div class="category-tab active" data-category="all">All</div>
+                <div class="category-tab" data-category="wedding">Wedding</div>
+                <div class="category-tab" data-category="studio">Studio</div>
+                <div class="category-tab" data-category="events">Events</div>
+                <div class="category-tab" data-category="other">Other</div>
+            </div>
+            
+            <div id="videography-categories" class="category-tabs" style="display: none;">
+                <div class="category-tab active" data-category="all">All</div>
+                <div class="category-tab" data-category="wedding">Wedding Videos</div>
+                <div class="category-tab" data-category="podcast">Podcast</div>
+                <div class="category-tab" data-category="music">Music Videos</div>
+                <div class="category-tab" data-category="other">Other</div>
+            </div>
+            
+            <div id="photography-grid" class="gallery-grid">
+                <!-- Photography items will be loaded here dynamically -->
+                <div class="empty-state">
+                    <h3>Loading photography...</h3>
+                </div>
+            </div>
+            
+            <div id="photography-pagination" class="pagination" style="display: none;">
+                <div class="page-nav prev-btn disabled">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <!-- Page numbers will be added here -->
+                <div class="page-nav next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <div id="videography-grid" class="gallery-grid" style="display: none;">
+                <!-- Videography items will be loaded here dynamically -->
+                <div class="empty-state">
+                    <h3>Loading videography...</h3>
+                </div>
+            </div>
+            
+            <div id="videography-pagination" class="pagination" style="display: none;">
+                <div class="page-nav prev-btn disabled">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <!-- Page numbers will be added here -->
+                <div class="page-nav next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox">
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-image">
+            <video controls class="lightbox-video">
+                <source src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="lightbox-info">
+                <div class="lightbox-title"></div>
+                <div class="lightbox-meta">
+                    <span class="lightbox-date"></span>
+                    <span class="lightbox-category"></span>
+                </div>
+            </div>
+            <div class="lightbox-nav">
+                <button class="lightbox-btn prev-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                <button class="lightbox-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="lightbox-actions">
+                <button class="action-btn download" title="Download"><i class="fas fa-download"></i></button>
+                <button class="action-btn share" title="Share"><i class="fas fa-share-alt"></i></button>
+                <button class="action-btn love ripple" title="Like"><i class="fas fa-heart"></i></button>
+                <a href="#" class="action-btn link" title="View Source" target="_blank" style="display: none;"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+            <button class="lightbox-close"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+            <footer class="footer">
+                <div class="newsletter">
+                    <div class="container">
+                        <div class="box">
+                            <h2>Sign up to get latest update</h2>
+                            <p>Sign up for our monthly newsletter for the latest
+                                news &amp; articles</p>
+                        </div>
+                        <div class="form">
+                            <form>
+                                <input type="email" name="email"
+                                    placeholder="Enter Email Address" required>
+                                <button>Subscribe Now</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="second-footer">
+                    <div class="container">
+                        <div class="box">
+                            <div class="logo-wrapper" style="margin-left:80px;">
+                                <a class="logo" href="index.html">
+                                    <strong ><img src="images/gallery/Kitau_black_white.png" alt="" ></strong>Kitau Photography </a>
+                            </div>
+                            <div class="text">
+                                <p>Photography inila miss uman saten eliten
+                                    finus vivera alacus miss the drudean seneice
+                                    miss notumane tonec a fermen.</p>
+                            </div>
+                        </div>
+                        <div class="box">
+                            <h3 class="title">Quick Links</h3>
+                            <ul>
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="services.html">Services</a></li>
+                                <li><a href="works.html">Works</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="box">
+                            <h3 class="title">Contact</h3>
+                            <ul>
+                                <li>
+                                    <i class="fa fa-phone"></i>
+                                    <span>
+                                        +254 702 228528
+                                    </span>
+                                </li>
+                                <li>
+                                    <i class="fa fa-at"></i>
+                                    <span>
+                                        info@jackvenilli.com
+                                    </span>
+                                </li>
+                                <li>
+                                    <span>
+                                        Nairoview Plaza,Kihunguro,Kenya
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class=" copyright">
+                    <div class="box">
+                        <p class>Copyright © 2025 by <a href="#">Kitau
+                                Photography</a>. All rights reserved.</p>
+                    </div>
+                    <div class="box">
+                        <ul class="social-icons">
+                            <li><a href="#"><i
+                                        class="fab fa-facebook"></i></a></li>
+                            <li><a href="#"><i
+                                        class="fab fa-twitter"></i></a></li>
+                            <li><a href="#"><i
+                                        class="fab fa-instagram"></i></a></li>
+                            <li><a href="#"><i
+                                        class="fab fa-tiktok"></i></a></li>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+    <script>
+        // Sample data - in a real implementation, this would come from your backend/API
+        const galleryData = {
+            photography: [
+                {
+                    id: 1,
+                    type: 'image',
+                    src: 'images/gallery/photo-6.jpg',
+                    preview: '',
+                    title: 'Beautiful Wedding Moment',
+                    date: '15 June 2023',
+                    category: 'wedding',
+                    loved: false,
+                    downloadUrl: 'images/gallery/photo-6.jpg',
+                    sourceUrl: ''
+                },
+                {
+                    id: 2,
+                    type: 'image',
+                    src: 'images/gallery/studio-1.jpg',
+                    preview: '',
+                    title: 'Professional Headshot',
+                    date: '22 May 2023',
+                    category: 'studio',
+                    loved: true,
+                    downloadUrl: 'images/gallery/studio-1.jpg',
+                    sourceUrl: ''
+                },
+                {
+                    id: 3,
+                    type: 'image',
+                    src: 'images/gallery/event-1.jpg',
+                    preview: '',
+                    title: 'Corporate Event',
+                    date: '10 April 2023',
+                    category: 'events',
+                    loved: false,
+                    downloadUrl: 'images/gallery/event-1.jpg',
+                    sourceUrl: ''
+                },
+                {
+                    id: 4,
+                    type: 'image',
+                    src: 'images/gallery/photo-5.jpg',
+                    preview: '',
+                    title: 'Nature Photography',
+                    date: '5 March 2023',
+                    category: 'other',
+                    loved: false,
+                    downloadUrl: 'images/gallery/photo-5.jpg',
+                    sourceUrl: ''
+                },
+                {
+                    id: 5,
+                    type: 'image',
+                    src: 'images/gallery/photo-4.jpg',
+                    preview: '',
+                    title: 'First Dance',
+                    date: '28 February 2023',
+                    category: 'wedding',
+                    loved: false,
+                    downloadUrl: 'images/gallery/photo-4.jpg',
+                    sourceUrl: ''
+                },
+                {
+                    id: 6,
+                    type: 'image',
+                    src: 'images/gallery/studio-2.jpg',
+                    preview: '',
+                    title: 'Family Portrait',
+                    date: '15 January 2023',
+                    category: 'studio',
+                    loved: false,
+                    downloadUrl: 'images/gallery/studio-2.jpg',
+                    sourceUrl: ''
+                },
+                {
+                    id: 7,
+                    type: 'image',
+                    src: 'images/gallery/photo-7.jpg',
+                    preview: '',
+                    title: 'Product Launch',
+                    date: '8 January 2023',
+                    category: 'events',
+                    loved: false,
+                    downloadUrl: 'images/gallery/photo-7.jpg',
+                    sourceUrl: ''
+                },
+                {
+                    id: 8,
+                    type: 'image',
+                    src: 'images/gallery/photo-8.jpg',
+                    preview: '',
+                    title: 'Bridal Preparation',
+                    date: '3 January 2023',
+                    category: 'wedding',
+                    loved: false,
+                    downloadUrl: 'images/gallery/photo-8.jpg',
+                    sourceUrl: ''
+                },
+                {
+                    id: 9,
+                    type: 'image',
+                    src: 'images/gallery/photo-9.jpg',
+                    preview: '',
+                    title: 'Creative Portrait',
+                    date: '29 December 2022',
+                    category: 'studio',
+                    loved: false,
+                    downloadUrl: 'images/gallery/photo-9.jpg',
+                    sourceUrl: ''
+                },
+                {
+                    id: 10,
+                    type: 'image',
+                    src: 'images/gallery/photo-10.jpg',
+                    preview: '',
+                    title: 'Award Ceremony',
+                    date: '15 December 2022',
+                    category: 'events',
+                    loved: false,
+                    downloadUrl: 'images/gallery/photo-10.jpg',
+                    sourceUrl: ''
+                },
+                {
+                    id: 11,
+                    type: 'image',
+                    src: 'images/gallery/bg-footer-2.jpg',
+                    preview: '',
+                    title: 'Landscape Photography',
+                    date: '5 December 2022',
+                    category: 'other',
+                    loved: false,
+                    downloadUrl: 'images/gallery/bg-footer-2.jpg',
+                    sourceUrl: ''
+                },
+                {
+                    id: 12,
+                    type: 'image',
+                    src: 'images/gallery/bg-footer-3.jpg',
+                    preview: '',
+                    title: 'Wedding Ceremony',
+                    date: '28 November 2022',
+                    category: 'wedding',
+                    loved: false,
+                    downloadUrl: 'images/gallery/bg-footer-3.jpg',
+                    sourceUrl: ''
+                }
+            ],
+            videography: [
+                {
+                    id: 101,
+                    type: 'video',
+                    src: 'images/other/prototype one.mp4',
+                    preview: 'images/other/prototype one.mp4',
+                    title: 'Sarah & James Wedding',
+                    date: '12 June 2023',
+                    category: 'wedding',
+                    loved: false,
+                    downloadUrl: 'videos/wedding-video.mp4',
+                    sourceUrl: 'https://youtube.com/watch?v=example1'
+                },
+                {
+                    id: 102,
+                    type: 'video',
+                    src: 'images/other/MIHIP 2025 voice over 1.2.mp4',
+                    preview: 'images/other/MIHIP 2025 voice over 1.2-highlight.mp4',
+                    title: 'Business Podcast Episode',
+                    date: '30 May 2023',
+                    category: 'podcast',
+                    loved: true,
+                    downloadUrl: 'videos/podcast-1.mp4',
+                    sourceUrl: 'https://youtube.com/watch?v=example2'
+                },
+                {
+                    id: 103,
+                    type: 'video',
+                    src: 'images/other/MIHIP 2025.mp4',
+                    preview: 'images/other/MIHIP 2025.mp4',
+                    title: 'Artist Music Video',
+                    date: '18 April 2023',
+                    category: 'music',
+                    loved: false,
+                    downloadUrl: 'videos/music-1.mp4',
+                    sourceUrl: 'https://youtube.com/watch?v=example3'
+                },
+                {
+                    id: 104,
+                    type: 'video',
+                    src: 'videos/other-1.mp4',
+                    preview: 'videos/other-preview.mp4',
+                    title: 'Commercial Video',
+                    date: '5 March 2023',
+                    category: 'other',
+                    loved: false,
+                    downloadUrl: 'videos/other-1.mp4',
+                    sourceUrl: 'https://youtube.com/watch?v=example4'
+                },
+                {
+                    id: 105,
+                    type: 'video',
+                    src: 'videos/wedding-2.mp4',
+                    preview: 'videos/wedding-preview-2.mp4',
+                    title: 'Emma & Michael Wedding',
+                    date: '22 February 2023',
+                    category: 'wedding',
+                    loved: false,
+                    downloadUrl: 'videos/wedding-2.mp4',
+                    sourceUrl: 'https://youtube.com/watch?v=example5'
+                },
+                {
+                    id: 106,
+                    type: 'video',
+                    src: 'videos/podcast-2.mp4',
+                    preview: 'videos/podcast-preview-2.mp4',
+                    title: 'Tech Podcast Episode',
+                    date: '15 February 2023',
+                    category: 'podcast',
+                    loved: false,
+                    downloadUrl: 'videos/podcast-2.mp4',
+                    sourceUrl: 'https://youtube.com/watch?v=example6'
+                },
+                {
+                    id: 107,
+                    type: 'video',
+                    src: 'videos/music-2.mp4',
+                    preview: 'videos/music-preview-2.mp4',
+                    title: 'Band Performance',
+                    date: '8 February 2023',
+                    category: 'music',
+                    loved: false,
+                    downloadUrl: 'videos/music-2.mp4',
+                    sourceUrl: 'https://youtube.com/watch?v=example7'
+                },
+                {
+                    id: 108,
+                    type: 'video',
+                    src: 'videos/other-2.mp4',
+                    preview: 'videos/other-preview-2.mp4',
+                    title: 'Corporate Video',
+                    date: '1 February 2023',
+                    category: 'other',
+                    loved: false,
+                    downloadUrl: 'videos/other-2.mp4',
+                    sourceUrl: 'https://youtube.com/watch?v=example8'
+                }
+            ]
+        };
+
+        // Current state
+        let currentTab = 'photography';
+        let currentCategory = 'all';
+        let currentItems = [];
+        let currentIndex = 0;
+        let currentPage = 1;
+        const itemsPerPage = {
+            photography: 10, // 2 rows of 5 items
+            videography: 8 // 2 rows of 4 items
+        };
+
+        // DOM elements
+        const photographyGrid = document.getElementById('photography-grid');
+        const videographyGrid = document.getElementById('videography-grid');
+        const photographyCategories = document.getElementById('photography-categories');
+        const videographyCategories = document.getElementById('videography-categories');
+        const photographyPagination = document.getElementById('photography-pagination');
+        const videographyPagination = document.getElementById('videography-pagination');
+        const lightbox = document.querySelector('.lightbox');
+        const lightboxImage = document.querySelector('.lightbox-image');
+        const lightboxVideo = document.querySelector('.lightbox-video');
+        const lightboxTitle = document.querySelector('.lightbox-title');
+        const lightboxDate = document.querySelector('.lightbox-date');
+        const lightboxCategory = document.querySelector('.lightbox-category');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const lightboxClose = document.querySelector('.lightbox-close');
+        const lightboxDownload = document.querySelector('.lightbox-actions .download');
+        const lightboxShare = document.querySelector('.lightbox-actions .share');
+        const lightboxLove = document.querySelector('.lightbox-actions .love');
+        const lightboxLink = document.querySelector('.lightbox-actions .link');
+
+        // Initialize the gallery
+        function initGallery() {
+            renderGalleryItems('photography', 'all', 1);
+            setupEventListeners();
+        }
+
+        // Render gallery items based on tab and category
+        function renderGalleryItems(tab, category, page) {
+            const grid = tab === 'photography' ? photographyGrid : videographyGrid;
+            const pagination = tab === 'photography' ? photographyPagination : videographyPagination;
+            grid.innerHTML = '';
+            
+            let items = galleryData[tab];
+            
+            if (category !== 'all') {
+                items = items.filter(item => item.category === category);
+            }
+            
+            if (items.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><h3>No items found in this category</h3></div>';
+                pagination.style.display = 'none';
+                return;
+            }
+            
+            // Calculate pagination
+            const totalPages = Math.ceil(items.length / itemsPerPage[tab]);
+            const startIndex = (page - 1) * itemsPerPage[tab];
+            const endIndex = Math.min(startIndex + itemsPerPage[tab], items.length);
+            const paginatedItems = items.slice(startIndex, endIndex);
+            
+            // Organize items into rows
+            const itemsPerRow = tab === 'photography' ? 5 : 4;
+            const rows = [];
+            
+            for (let i = 0; i < paginatedItems.length; i += itemsPerRow) {
+                rows.push(paginatedItems.slice(i, i + itemsPerRow));
+            }
+            
+            // Render rows
+            rows.forEach(row => {
+                const rowElement = document.createElement('div');
+                rowElement.className = 'gallery-row';
+                
+                row.forEach(item => {
+                    const galleryItem = document.createElement('div');
+                    galleryItem.className = `gallery-item ${tab === 'photography' ? 'photo-item' : 'video-item'}`;
+                    galleryItem.dataset.id = item.id;
+                    
+                    if (item.type === 'image') {
+                        galleryItem.innerHTML = `
+                            <img src="${item.src}" alt="${item.title}" onerror="this.onerror=null;this.parentNode.innerHTML='<div class=\'media-placeholder\'><i class=\'fas fa-image\'></i><span>Image not available</span></div>';">
+                            <div class="item-info">
+                                <div class="item-title">${item.title}</div>
+                                <div class="item-meta">
+                                    <span>${item.date}</span>
+                                    <span>${item.category.charAt(0).toUpperCase() + item.category.slice(1)}</span>
+                                </div>
+                            </div>
+                            <div class="item-actions">
+                                <button class="action-btn download" title="Download"><i class="fas fa-download"></i></button>
+                                <button class="action-btn share" title="Share"><i class="fas fa-share-alt"></i></button>
+                                <button class="action-btn love ripple ${item.loved ? 'loved' : ''}" title="Like"><i class="fas fa-heart"></i></button>
+                                ${item.type === 'video' ? `<a href="${item.sourceUrl}" class="action-btn link" title="View Source" target="_blank"><i class="fas fa-external-link-alt"></i></a>` : ''}
+                            </div>
+                        `;
+                    } else {
+                        galleryItem.innerHTML = `
+                            <video loop muted>
+                                <source src="${item.preview}" type="video/mp4">
+                            </video>
+                            <video class="video-preview" loop muted autoplay>
+                                <source src="${item.preview}" type="video/mp4">
+                            </video>
+                            <div class="item-info">
+                                <div class="item-title">${item.title}</div>
+                                <div class="item-meta">
+                                    <span>${item.date}</span>
+                                    <span>${item.category.charAt(0).toUpperCase() + item.category.slice(1)}</span>
+                                </div>
+                            </div>
+                            <div class="item-actions">
+                                <button class="action-btn download" title="Download"><i class="fas fa-download"></i></button>
+                                <button class="action-btn share" title="Share"><i class="fas fa-share-alt"></i></button>
+                                <button class="action-btn love ripple ${item.loved ? 'loved' : ''}" title="Like"><i class="fas fa-heart"></i></button>
+                                <a href="${item.sourceUrl}" class="action-btn link" title="View Source" target="_blank"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        `;
+                    }
+                    
+                    rowElement.appendChild(galleryItem);
+                });
+                
+                grid.appendChild(rowElement);
+            });
+            
+            // Update pagination
+            updatePagination(pagination, page, totalPages, tab, category);
+            
+            currentItems = items;
+            currentPage = page;
+            
+            // Show pagination if needed
+            if (totalPages > 1) {
+                pagination.style.display = 'flex';
+            } else {
+                pagination.style.display = 'none';
+            }
+        }
+
+        // Update pagination controls
+        function updatePagination(pagination, currentPage, totalPages, tab, category) {
+            // Clear existing page numbers
+            const existingPageNumbers = pagination.querySelectorAll('.page-btn:not(.prev-btn):not(.next-btn)');
+            existingPageNumbers.forEach(el => el.remove());
+            
+            // Add page numbers
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            // Add prev button
+            const prevBtn = pagination.querySelector('.prev-btn');
+            prevBtn.disabled = currentPage === 1;
+            
+            // Add page numbers
+            for (let i = startPage; i <= endPage; i++) {
+                const pageBtn = document.createElement('div');
+                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    renderGalleryItems(tab, category, i);
+                });
+                pagination.insertBefore(pageBtn, pagination.querySelector('.next-btn'));
+            }
+            
+            // Add next button
+            const nextBtn = pagination.querySelector('.next-btn');
+            nextBtn.disabled = currentPage === totalPages;
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Tab switching
+            document.querySelectorAll('.gallery-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelector('.gallery-tab.active').classList.remove('active');
+                    tab.classList.add('active');
+                    currentTab = tab.dataset.tab;
+                    
+                    if (currentTab === 'photography') {
+                        photographyGrid.style.display = 'flex';
+                        videographyGrid.style.display = 'none';
+                        photographyCategories.style.display = 'flex';
+                        videographyCategories.style.display = 'none';
+                        photographyPagination.style.display = 'flex';
+                        videographyPagination.style.display = 'none';
+                        currentCategory = 'all';
+                        document.querySelector('#photography-categories .category-tab.active').classList.remove('active');
+                        document.querySelector('#photography-categories .category-tab[data-category="all"]').classList.add('active');
+                    } else {
+                        photographyGrid.style.display = 'none';
+                        videographyGrid.style.display = 'flex';
+                        photographyCategories.style.display = 'none';
+                        videographyCategories.style.display = 'flex';
+                        photographyPagination.style.display = 'none';
+                        videographyPagination.style.display = 'flex';
+                        currentCategory = 'all';
+                        document.querySelector('#videography-categories .category-tab.active').classList.remove('active');
+                        document.querySelector('#videography-categories .category-tab[data-category="all"]').classList.add('active');
+                    }
+                    
+                    renderGalleryItems(currentTab, currentCategory, 1);
+                });
+            });
+            
+            // Category filtering
+            document.querySelectorAll('#photography-categories .category-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelector('#photography-categories .category-tab.active').classList.remove('active');
+                    tab.classList.add('active');
+                    currentCategory = tab.dataset.category;
+                    renderGalleryItems(currentTab, currentCategory, 1);
+                });
+            });
+            
+            document.querySelectorAll('#videography-categories .category-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelector('#videography-categories .category-tab.active').classList.remove('active');
+                    tab.classList.add('active');
+                    currentCategory = tab.dataset.category;
+                    renderGalleryItems(currentTab, currentCategory, 1);
+                });
+            });
+            
+            // Pagination navigation
+            document.querySelectorAll('.pagination .prev-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (!this.disabled) {
+                        renderGalleryItems(currentTab, currentCategory, currentPage - 1);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.pagination .next-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (!this.disabled) {
+                        renderGalleryItems(currentTab, currentCategory, currentPage + 1);
+                    }
+                });
+            });
+            
+            // Gallery item click (opens lightbox)
+            document.addEventListener('click', e => {
+                const galleryItem = e.target.closest('.gallery-item');
+                if (galleryItem) {
+                    const id = parseInt(galleryItem.dataset.id);
+                    currentIndex = currentItems.findIndex(item => item.id === id);
+                    openLightbox(currentIndex);
+                }
+                
+                // Love button in gallery
+                const loveBtn = e.target.closest('.gallery-item .love');
+                if (loveBtn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    loveBtn.classList.toggle('loved');
+                    
+                    // In a real app, you would update the server here
+                    const id = parseInt(loveBtn.closest('.gallery-item').dataset.id);
+                    const item = currentItems.find(item => item.id === id);
+                    if (item) item.loved = !item.loved;
+                }
+                
+                // Download button in gallery
+                const downloadBtn = e.target.closest('.gallery-item .download');
+                if (downloadBtn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const id = parseInt(downloadBtn.closest('.gallery-item').dataset.id);
+                    const item = currentItems.find(item => item.id === id);
+                    if (item) {
+                        // In a real app, this would trigger the download
+                        console.log('Downloading:', item.downloadUrl);
+                        alert('Download would start for: ' + item.title);
+                    }
+                }
+                
+                // Share button in gallery
+                const shareBtn = e.target.closest('.gallery-item .share');
+                if (shareBtn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const id = parseInt(shareBtn.closest('.gallery-item').dataset.id);
+                    const item = currentItems.find(item => item.id === id);
+                    if (item) {
+                        // In a real app, this would open share dialog
+                        console.log('Sharing:', item.title);
+                        alert('Share dialog would open for: ' + item.title);
+                    }
+                }
+            });
+            
+            // Lightbox navigation
+            prevBtn.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateLightbox();
+                }
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                if (currentIndex < currentItems.length - 1) {
+                    currentIndex++;
+                    updateLightbox();
+                }
+            });
+            
+            // Lightbox close
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', e => {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+            
+            // Lightbox actions
+            lightboxDownload.addEventListener('click', () => {
+                const item = currentItems[currentIndex];
+                if (item) {
+                    // In a real app, this would trigger the download
+                    console.log('Downloading:', item.downloadUrl);
+                    alert('Download would start for: ' + item.title);
+                }
+            });
+            
+            lightboxShare.addEventListener('click', () => {
+                const item = currentItems[currentIndex];
+                if (item) {
+                    // In a real app, this would open share dialog
+                    console.log('Sharing:', item.title);
+                    alert('Share dialog would open for: ' + item.title);
+                }
+            });
+            
+            lightboxLove.addEventListener('click', () => {
+                lightboxLove.classList.toggle('loved');
+                const item = currentItems[currentIndex];
+                if (item) {
+                    item.loved = !item.loved;
+                    // Update the corresponding gallery item
+                    const galleryItem = document.querySelector(`.gallery-item[data-id="${item.id}"] .love`);
+                    if (galleryItem) {
+                        galleryItem.classList.toggle('loved');
+                    }
+                }
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', e => {
+                if (lightbox.classList.contains('active')) {
+                    if (e.key === 'Escape') {
+                        closeLightbox();
+                    } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                        currentIndex--;
+                        updateLightbox();
+                    } else if (e.key === 'ArrowRight' && currentIndex < currentItems.length - 1) {
+                        currentIndex++;
+                        updateLightbox();
+                    }
+                }
+            });
+        }
+        
+        // Open lightbox with specific item
+        function openLightbox(index) {
+            const item = currentItems[index];
+            if (!item) return;
+            
+            currentIndex = index;
+            
+            if (item.type === 'image') {
+                lightboxImage.src = item.src;
+                lightboxImage.style.display = 'block';
+                lightboxVideo.style.display = 'none';
+                lightboxVideo.pause();
+            } else {
+                lightboxVideo.src = item.src;
+                lightboxVideo.style.display = 'block';
+                lightboxImage.style.display = 'none';
+                lightboxVideo.play();
+            }
+            
+            lightboxTitle.textContent = item.title;
+            lightboxDate.textContent = item.date;
+            lightboxCategory.textContent = item.category.charAt(0).toUpperCase() + item.category.slice(1);
+            
+            if (item.sourceUrl) {
+                lightboxLink.href = item.sourceUrl;
+                lightboxLink.style.display = 'flex';
+            } else {
+                lightboxLink.style.display = 'none';
+            }
+            
+            lightboxLove.classList.toggle('loved', item.loved);
+            
+            // Update nav buttons
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === currentItems.length - 1;
+            
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Update lightbox content
+        function updateLightbox() {
+            const item = currentItems[currentIndex];
+            if (!item) return;
+            
+            if (item.type === 'image') {
+                lightboxImage.src = item.src;
+                lightboxImage.style.display = 'block';
+                lightboxVideo.style.display = 'none';
+                lightboxVideo.pause();
+            } else {
+                lightboxVideo.src = item.src;
+                lightboxVideo.style.display = 'block';
+                lightboxImage.style.display = 'none';
+                lightboxVideo.play();
+            }
+            
+            lightboxTitle.textContent = item.title;
+            lightboxDate.textContent = item.date;
+            lightboxCategory.textContent = item.category.charAt(0).toUpperCase() + item.category.slice(1);
+            
+            if (item.sourceUrl) {
+                lightboxLink.href = item.sourceUrl;
+                lightboxLink.style.display = 'flex';
+            } else {
+                lightboxLink.style.display = 'none';
+            }
+            
+            lightboxLove.classList.toggle('loved', item.loved);
+            
+            // Update nav buttons
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === currentItems.length - 1;
+        }
+        
+        // Close lightbox
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            lightboxVideo.pause();
+            document.body.style.overflow = '';
+        }
+        
+        // Initialize the gallery when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initGallery);
+    </script>
+</body>
+</html>

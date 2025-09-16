@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/png" href="images/gallery/kitau_yellow_black.png" />
+    <title>Kitau Photography | Services</title>
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Services Page Specific Styles */
+        .services-hero {
+            position: relative;
+            height: 60vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .services-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7));
+            z-index: 1;
+        }
+        
+        .services-hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: fadeInUp 5s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .services-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .services-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .services-hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+        
+        .service-section {
+            padding: 5rem 0;
+            position: relative;
+        }
+        
+        .service-section:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .service-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .service-container.reverse {
+            flex-direction: row-reverse;
+        }
+        
+        .service-content {
+            flex: 1;
+        }
+        
+        .service-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .service-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .service-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .service-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+        }
+        
+        .service-content p {
+            margin-bottom: 2rem;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .package {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .package:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .package-header {
+            background: var(--black);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .package-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .package-header .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .package-body {
+            padding: 2rem;
+        }
+        
+        .package-features {
+            margin-bottom: 2rem;
+        }
+        
+        .package-features li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            color: #555;
+        }
+        
+        .package-features li i {
+            margin-right: 0.8rem;
+            color: var(--primary);
+        }
+        
+        .package-btn {
+            display: block;
+            text-align: center;
+            background: var(--primary);
+            color: var(--black);
+            padding: 0.8rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .package-btn:hover {
+            background: var(--black);
+            color: white;
+        }
+        
+        .photo-collage {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            height: 200px;
+            margin: 4rem 0;
+        }
+
+        .studio-photo-collage {
+
+            height: 400px;
+            margin: 4rem 0;
+        }
+        
+        .photo-collage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .photo-collage img:hover {
+            transform: scale(1.1);
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .service-container {
+                flex-direction: column;
+            }
+            
+            .service-container.reverse {
+                flex-direction: column;
+            }
+            
+            .services-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .services-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .packages {
+                grid-template-columns: 1fr;
+            }
+            
+            .photo-collage {
+                grid-template-columns: repeat(3, 1fr);
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+            <div class="container">
+                <div class="logo-wrapper">
+                    <a class="logo" href="index.html" style="margin-right:300px; "> <strong><img src="images/gallery/Kitau_white.png" alt="" class="navlink-logo"></strong> Kitau Photography</a>
+                </div>
+
+            <ul class="navbar-links">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#studio">Studio</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#work">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="services-hero">
+        <img src="images/header.jpg" alt="Photography Services" class="services-hero-image">
+        <div class="services-hero-content">
+            <h1>Our Services</h1>
+            <p>Capturing Life's Precious Moments with Professional Excellence</p>
+        </div>
+    </div>
+
+    <!-- Wedding Photography Section -->
+    <section class="service-section">
+        <div class="service-container">
+            <div class="service-content">
+                <h2>Wedding Photography</h2>
+                <p>Your wedding day is one of the most important days of your life, and we're here to ensure every precious moment is beautifully captured. Our wedding photography packages are designed to tell the unique story of your special day with artistry and emotion.</p>
+                
+                <div class="packages">
+                    <div class="package">
+                        <div class="package-header">
+                            <h3>Basic Package</h3>
+                            <div class="price">KSh 50,000</div>
+                        </div>
+                        <div class="package-body">
+                            <ul class="package-features">
+                                <li><i class="fa fa-check"></i> 6 hours of coverage</li>
+                                <li><i class="fa fa-check"></i> 1 photographer</li>
+                                <li><i class="fa fa-check"></i> 300+ edited high-res images</li>
+                                <li><i class="fa fa-check"></i> Online gallery for 3 months</li>
+                                <li><i class="fa fa-check"></i> USB with all images</li>
+                            </ul>
+                            <a href="index.html#contact" class="package-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="package">
+                        <div class="package-header">
+                            <h3>Premium Package</h3>
+                            <div class="price">KSh 80,000</div>
+                        </div>
+                        <div class="package-body">
+                            <ul class="package-features">
+                                <li><i class="fa fa-check"></i> Full day coverage (10 hours)</li>
+                                <li><i class="fa fa-check"></i> 2 photographers</li>
+                                <li><i class="fa fa-check"></i> 500+ edited high-res images</li>
+                                <li><i class="fa fa-check"></i> Engagement session included</li>
+                                <li><i class="fa fa-check"></i> 20×30" canvas print</li>
+                            </ul>
+                            <a href="index.html#contact" class="package-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="package">
+                        <div class="package-header">
+                            <h3>Luxury Package</h3>
+                            <div class="price">KSh 120,000</div>
+                        </div>
+                        <div class="package-body">
+                            <ul class="package-features">
+                                <li><i class="fa fa-check"></i> Full day coverage (12 hours)</li>
+                                <li><i class="fa fa-check"></i> 2 photographers + assistant</li>
+                                <li><i class="fa fa-check"></i> 700+ edited high-res images</li>
+                                <li><i class="fa fa-check"></i> Engagement & bridal sessions</li>
+                                <li><i class="fa fa-check"></i> Custom-designed wedding album</li>
+                            </ul>
+                            <a href="index.html#contact" class="package-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="service-image">
+                <img src="images/photo-4.jpg" alt="Wedding Photography">
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Collage Divider -->
+    <div class="photo-collage">
+        <img src="images/wedding-1.jpg" alt="Wedding Photo 1">
+        <img src="images/wedding-2.jpg" alt="Wedding Photo 2">
+        <img src="images/wedding-3.jpg" alt="Wedding Photo 3">
+        <img src="images/wedding-4.jpg" alt="Wedding Photo 4">
+        <img src="images/wedding-5.jpg" alt="Wedding Photo 5">
+    </div>
+
+    <!-- Studio Portraits Section -->
+    <section class="service-section">
+        <div class="service-container reverse">
+            <div class="service-content">
+                <h2>Studio Portraits</h2>
+                <p>Our professional studio provides the perfect setting for stunning portraits. Whether it's for professional headshots, family portraits, or creative personal projects, we'll create images that capture your personality and style.</p>
+                
+                <div class="packages">
+                    <div class="package">
+                        <div class="package-header">
+                            <h3>Basic Session</h3>
+                            <div class="price">KSh 15,000</div>
+                        </div>
+                        <div class="package-body">
+                            <ul class="package-features">
+                                <li><i class="fa fa-check"></i> 1-hour studio session</li>
+                                <li><i class="fa fa-check"></i> 1 outfit change</li>
+                                <li><i class="fa fa-check"></i> 15 edited high-res images</li>
+                                <li><i class="fa fa-check"></i> Basic retouching</li>
+                                <li><i class="fa fa-check"></i> Online gallery for 1 month</li>
+                            </ul>
+                            <a href="index.html#contact" class="package-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="package">
+                        <div class="package-header">
+                            <h3>Premium Session</h3>
+                            <div class="price">KSh 25,000</div>
+                        </div>
+                        <div class="package-body">
+                            <ul class="package-features">
+                                <li><i class="fa fa-check"></i> 2-hour studio session</li>
+                                <li><i class="fa fa-check"></i> 3 outfit changes</li>
+                                <li><i class="fa fa-check"></i> 30 edited high-res images</li>
+                                <li><i class="fa fa-check"></i> Advanced retouching</li>
+                                <li><i class="fa fa-check"></i> 1 printed 8×10" portrait</li>
+                            </ul>
+                            <a href="index.html#contact" class="package-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="package">
+                        <div class="package-header">
+                            <h3>Family Package</h3>
+                            <div class="price">KSh 35,000</div>
+                        </div>
+                        <div class="package-body">
+                            <ul class="package-features">
+                                <li><i class="fa fa-check"></i> 3-hour studio session</li>
+                                <li><i class="fa fa-check"></i> Up to 6 family members</li>
+                                <li><i class="fa fa-check"></i> 50+ edited high-res images</li>
+                                <li><i class="fa fa-check"></i> Multiple background options</li>
+                                <li><i class="fa fa-check"></i> 3 printed 8×10" portraits</li>
+                            </ul>
+                            <a href="contact.html" class="package-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="service-image">
+                <img src="images/studio-2.jpg" alt="Studio Portraits">
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Collage Divider -->
+    <div class="photo-collage studio-photo-collage">
+        <img src="images/studio-1.jpg" alt="Studio Photo 1">
+        <img src="images/studio-2.jpg" alt="Studio Photo 2">
+        <img src="images/studio-3.jpg" alt="Studio Photo 3">
+        <img src="images/studio-4.jpg" alt="Studio Photo 4">
+        <img src="images/studio-5.jpg" alt="Studio Photo 5">
+    </div>
+
+    <!-- Event Photography Section -->
+    <section class="service-section">
+        <div class="service-container">
+            <div class="service-content">
+                <h2>Event Photography</h2>
+                <p>From corporate events to birthday celebrations, we document your special occasions with professionalism and creativity. Our event photography services ensure you'll have lasting memories of your important gatherings.</p>
+                
+                <div class="packages">
+                    <div class="package">
+                        <div class="package-header">
+                            <h3>Small Event</h3>
+                            <div class="price">KSh 20,000</div>
+                        </div>
+                        <div class="package-body">
+                            <ul class="package-features">
+                                <li><i class="fa fa-check"></i> 3 hours of coverage</li>
+                                <li><i class="fa fa-check"></i> 1 photographer</li>
+                                <li><i class="fa fa-check"></i> 150+ edited high-res images</li>
+                                <li><i class="fa fa-check"></i> Basic editing</li>
+                                <li><i class="fa fa-check"></i> Online gallery for 2 months</li>
+                            </ul>
+                            <a href="contact.html" class="package-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="package">
+                        <div class="package-header">
+                            <h3>Corporate Event</h3>
+                            <div class="price">KSh 40,000</div>
+                        </div>
+                        <div class="package-body">
+                            <ul class="package-features">
+                                <li><i class="fa fa-check"></i> 5 hours of coverage</li>
+                                <li><i class="fa fa-check"></i> 2 photographers</li>
+                                <li><i class="fa fa-check"></i> 300+ edited high-res images</li>
+                                <li><i class="fa fa-check"></i> Professional editing</li>
+                                <li><i class="fa fa-check"></i> Fast turnaround (48 hours)</li>
+                            </ul>
+                            <a href="index.html#contact" class="package-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="package">
+                        <div class="package-header">
+                            <h3>Full Day Event</h3>
+                            <div class="price">KSh 60,000</div>
+                        </div>
+                        <div class="package-body">
+                            <ul class="package-features">
+                                <li><i class="fa fa-check"></i> 8 hours of coverage</li>
+                                <li><i class="fa fa-check"></i> 2 photographers</li>
+                                <li><i class="fa fa-check"></i> 500+ edited high-res images</li>
+                                <li><i class="fa fa-check"></i> Advanced editing</li>
+                                <li><i class="fa fa-check"></i> Custom event album option</li>
+                            </ul>
+                            <a href="index.html#contact" class="package-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="service-image">
+                <img src="images/event-1.jpg" alt="Event Photography">
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Collage Divider -->
+    <div class="photo-collage">
+        <img src="images/event-1.jpg" alt="Event Photo 1">
+        <img src="images/event-2.jpg" alt="Event Photo 2">
+        <img src="images/event-3.jpg" alt="Event Photo 3">
+        <img src="images/event-4.jpg" alt="Event Photo 4">
+        <img src="images/event-5.jpg" alt="Event Photo 5">
+    </div>
+
+    <!-- Videography Section -->
+    <section class="service-section">
+        <div class="service-container reverse">
+            <div class="service-content">
+                <h2>Videography Services</h2>
+                <p>Bring your moments to life with our professional videography services. From wedding films to corporate videos, we create cinematic quality videos that tell your story with emotion and impact.</p>
+                
+                <div class="packages">
+                    <div class="package">
+                        <div class="package-header">
+                            <h3>Wedding Video</h3>
+                            <div class="price">KSh 70,000</div>
+                        </div>
+                        <div class="package-body">
+                            <ul class="package-features">
+                                <li><i class="fa fa-check"></i> Full day coverage</li>
+                                <li><i class="fa fa-check"></i> 2 videographers</li>
+                                <li><i class="fa fa-check"></i> 5-7 minute highlight film</li>
+                                <li><i class="fa fa-check"></i> Full ceremony & speeches</li>
+                                <li><i class="fa fa-check"></i> Drone footage (weather permitting)</li>
+                            </ul>
+                            <a href="index.html#contact" class="package-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="package">
+                        <div class="package-header">
+                            <h3>Corporate Video</h3>
+                            <div class="price">KSh 50,000</div>
+                        </div>
+                        <div class="package-body">
+                            <ul class="package-features">
+                                <li><i class="fa fa-check"></i> Half day shoot</li>
+                                <li><i class="fa fa-check"></i> Professional lighting setup</li>
+                                <li><i class="fa fa-check"></i> 3-5 minute edited video</li>
+                                <li><i class="fa fa-check"></i> Basic motion graphics</li>
+                                <li><i class="fa fa-check"></i> 2 rounds of revisions</li>
+                            </ul>
+                            <a href="index.html#contact" class="package-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="package">
+                        <div class="package-header">
+                            <h3>Music Video</h3>
+                            <div class="price">KSh 80,000</div>
+                        </div>
+                        <div class="package-body">
+                            <ul class="package-features">
+                                <li><i class="fa fa-check"></i> Full day shoot</li>
+                                <li><i class="fa fa-check"></i> Professional lighting & setup</li>
+                                <li><i class="fa fa-check"></i> Multiple location options</li>
+                                <li><i class="fa fa-check"></i> Advanced color grading</li>
+                                <li><i class="fa fa-check"></i> 2-3 outfit changes</li>
+                            </ul>
+                            <a href="index.html#contact" class="package-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="service-image">
+                <img src="images/videography.jpg" alt="Videography Services">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+            <footer class="footer">
+                <div class="newsletter">
+                    <div class="container">
+                        <div class="box">
+                            <h2>Sign up to get latest update</h2>
+                            <p>Sign up for our monthly newsletter for the latest
+                                news &amp; articles</p>
+                        </div>
+                        <div class="form">
+                            <form>
+                                <input type="email" name="email"
+                                    placeholder="Enter Email Address" required>
+                                <button>Subscribe Now</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="second-footer">
+                    <div class="container">
+                        <div class="box">
+                            <div class="logo-wrapper" style="margin-left:80px;">
+                                <a class="logo" href="index.html">
+                                    <strong ><img src="images/gallery/Kitau_black_white.png" alt="" ></strong>Kitau Photography </a>
+                            </div>
+                            <div class="text">
+                                <p>Photography inila miss uman saten eliten
+                                    finus vivera alacus miss the drudean seneice
+                                    miss notumane tonec a fermen.</p>
+                            </div>
+                        </div>
+                        <div class="box">
+                            <h3 class="title">Quick Links</h3>
+                            <ul>
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="services.html">Services</a></li>
+                                <li><a href="works.html">Works</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="box">
+                            <h3 class="title">Contact</h3>
+                            <ul>
+                                <li>
+                                    <i class="fa fa-phone"></i>
+                                    <span>
+                                        +254 702 228528
+                                    </span>
+                                </li>
+                                <li>
+                                    <i class="fa fa-at"></i>
+                                    <span>
+                                        info@jackvenilli.com
+                                    </span>
+                                </li>
+                                <li>
+                                    <span>
+                                        Nairoview Plaza,Kihunguro,Kenya
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class=" copyright">
+                    <div class="box">
+                        <p class>Copyright © 2025 by <a href="#">Kitau
+                                Photography</a>. All rights reserved.</p>
+                    </div>
+                    <div class="box">
+                        <ul class="social-icons">
+                            <li><a href="#"><i
+                                        class="fab fa-facebook"></i></a></li>
+                            <li><a href="#"><i
+                                        class="fab fa-twitter"></i></a></li>
+                            <li><a href="#"><i
+                                        class="fab fa-instagram"></i></a></li>
+                            <li><a href="#"><i
+                                        class="fab fa-tiktok"></i></a></li>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Animation for service sections as they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        document.querySelectorAll('.service-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

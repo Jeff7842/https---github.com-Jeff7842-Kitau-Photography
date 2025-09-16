@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/png" href="images/gallery/kitau_yellow_black.png" />
+    <title>Kitau Photography | Studio</title>
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="assets/css/contact.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <style>
+        /* Studio Page Specific Styles */
+        :root {
+            --primary: gold;
+            --primary-dark: rgb(28, 24, 2);
+            --white: #ffffff;
+            --black: #000000;
+            --gray-light: #f1f1f1;
+            --gray-medium: #999;
+            --gray-dark: #333;
+            --transition: all 0.3s ease;
+        }
+
+        /* Studio Hero Section */
+        .studio-hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .studio-hero-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .studio-hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            z-index: 5;
+        }
+
+        .studio-hero-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .studio-hero-slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .studio-hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 50%;
+            padding: 0 6%;
+            margin-left: auto;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .studio-hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--primary);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .studio-hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--white);
+            animation: fadeInUp 1.2s ease-out forwards;
+        }
+
+        .studio-hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 1.4s ease-out forwards;
+        }
+
+        .studio-btn {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .studio-tour-btn {
+            background-color: var(--primary);
+            color: var(--black);
+            border: 2px solid var(--primary);
+        }
+
+        .studio-book-btn {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--primary);
+        }
+
+        .studio-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        .studio-tour-btn:hover {
+            background-color: var(--black);
+            color: var(--primary);
+            border-color: var(--black);
+        }
+
+        .studio-book-btn:hover {
+            background-color: var(--primary);
+            color: var(--black);
+        }
+
+        /* Studio Sections */
+        .studio-section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .studio-section:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .studio-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .studio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .studio-grid.reverse {
+            direction: rtl;
+        }
+
+        .studio-grid.reverse > * {
+            direction: ltr;
+        }
+
+        .studio-content {
+            padding: 2rem;
+        }
+
+        .studio-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .studio-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+        }
+
+        .studio-content p {
+            margin-bottom: 1.5rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .studio-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.5s ease;
+        }
+
+        .studio-image:hover {
+            transform: translateY(-10px);
+        }
+
+        .studio-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .studio-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Studio Features */
+        .studio-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            min-width: 50px;
+        }
+
+        .feature-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        .feature-content p {
+            margin-bottom: 0;
+            color: #777;
+        }
+
+        /* Gallery Section */
+        .studio-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .view-more-btn {
+            display: block;
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            width: 200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .view-more-btn:hover {
+            background: var(--black);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* NEW: Packages Section with Yellow Lines */
+        .packages-container {
+            margin-top: 4rem;
+        }
+
+        .package-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            position: relative;
+            padding: 2rem 0;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .package-row:last-child {
+            border-bottom: none;
+        }
+
+        .package-row::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+        }
+
+        .package-name {
+            padding-right: 2rem;
+        }
+
+        .package-name h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        .package-name .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .package-name .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #777;
+        }
+
+        .package-details {
+            padding-left: 2rem;
+            border-left: 1px solid #eee;
+        }
+
+        .package-features {
+            margin-bottom: 1rem;
+        }
+
+        .package-features li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            color: #555;
+        }
+
+        .package-features li i {
+            margin-right: 0.8rem;
+            color: var(--primary);
+        }
+
+        /* NEW: Grid Layout for Booking Form Section */
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+            align-items: start;
+        }
+
+        .booking-info {
+            padding: 2rem;
+        }
+
+        .booking-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .booking-info h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+        }
+
+        .booking-info p {
+            margin-bottom: 1.5rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .booking-info ul {
+            margin-top: 2rem;
+        }
+
+        .booking-info ul li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: var(--black);
+        }
+
+        .booking-info ul li i {
+            margin-right: 1rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background: var(--black);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 3rem;
+        }
+
+        .booking-form h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .booking-form h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group {
+            flex: 1;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: rgb(216, 216, 216);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .booking-form input[type="text"],
+        .booking-form input[type="email"],
+        .booking-form input[type="tel"],
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            font-size: 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .booking-form input:focus,
+        .booking-form select:focus,
+        .booking-form textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* Number Input with Buttons */
+        .number-input {
+            display: flex;
+            align-items: center;
+        }
+
+        .number-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--black);
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .number-btn:hover {
+            background: var(--white);
+        }
+
+        .number-btn:first-child {
+            border-radius: 4px 0 0 4px;
+        }
+
+        .number-btn:last-child {
+            border-radius: 0 4px 4px 0;
+        }
+
+        .number-input input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-left: none;
+            border-right: none;
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            font-size: 1rem;
+        }
+
+        /* Time Picker */
+        .time-picker {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .time-picker select {
+            flex: 1;
+        }
+
+        .btn-book {
+            background: var(--primary);
+            color: var(--black);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+            width: 100%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-book:hover {
+            background: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        /* Equipment Section */
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .equipment-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .equipment-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .equipment-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .equipment-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        .equipment-item p {
+            color: #777;
+            margin-bottom: 0;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-item {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .testimonial-item::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--primary);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+
+        .testimonial-author h4 {
+            margin-bottom: 0.2rem;
+            color: var(--black);
+        }
+
+        .testimonial-author p {
+            color: #777;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .studio-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .booking-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .studio-hero-content {
+                max-width: 80%;
+            }
+            
+            .studio-hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .equipment-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .studio-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .studio-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .package-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .package-details {
+                padding-left: 0;
+                border-left: none;
+            }
+            
+            .studio-hero-content {
+                max-width: 90%;
+            }
+            
+            .studio-hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .studio-hero-content p {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .studio-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .studio-hero-content {
+                max-width: 100%;
+                text-align: center;
+            }
+            
+            .studio-hero-buttons {
+                justify-content: center;
+            }
+            
+            .studio-section {
+                padding: 4rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+            <div class="container">
+                <div class="logo-wrapper">
+                    <a class="logo" href="index.html"> <strong><img src="images/gallery/Kitau_black_white.png" alt="" class="navlink-logo"></strong> Kitau
+                        Photography </a>
+                </div>
+
+                <ul class="navbar-links">
+                    <li class="nav-item"><a class="nav-link"
+                            href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link"
+                            href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link"
+                            href="services.html">Services</a></li>
+                     <li class="nav-item"><a class="nav-link  active"
+                            href="#">Studio</a></li>
+                    <li class="nav-item"><a class="nav-link"
+                            href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link"
+                            href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    <!-- Studio Hero Section -->
+    <section class="studio-hero">
+        <div class="studio-hero-slideshow">
+            <div class="studio-hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1542038784456-1ea8e935640e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80')"></div>
+            <div class="studio-hero-slide" style="background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80')"></div>
+            <div class="studio-hero-slide" style="background-image: url('https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80')"></div>
+        </div>
+        <div class="studio-hero-content">
+            <h1>Kitau Studio</h1>
+            <p>Where creativity meets perfection in every shot</p>
+            <div class="studio-hero-buttons">
+                <a href="#studio-tour" class="studio-btn studio-tour-btn">Virtual Tour</a>
+                <a href="#booking" class="studio-btn studio-book-btn">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About the Studio Section -->
+    <section class="studio-section" id="about-studio">
+        <div class="studio-container">
+            <div class="studio-grid">
+                <div class="studio-content">
+                    <h2>Our Creative Space</h2>
+                    <p>Kitau Studio is a state-of-the-art photography space designed to inspire creativity and deliver exceptional results. With over 2000 square feet of versatile shooting areas, we provide the perfect environment for all types of photography.</p>
+                    <p>Our studio features high ceilings, professional lighting equipment, and customizable backdrops to bring your vision to life.</p>
+                    <div class="studio-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-ruler-combined"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h3>Spacious Area</h3>
+                                <p>2000+ sq ft with 15 ft ceilings</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h3>Professional Lighting</h3>
+                                <p>Full Profoto lighting setup</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-paint-roller"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h3>Custom Backdrops</h3>
+                                <p>Seamless paper & custom painted</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-concierge-bell"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h3>Full Amenities</h3>
+                                <p>Changing rooms, kitchen, lounge</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="studio-image">
+                    <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80" alt="Kitau Studio Space">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="studio-section" id="studio-gallery" style="background-color: #111;">
+        <div class="studio-container">
+            <div class="studio-content" style="text-align: center; color: white;">
+                <h2 style="color: white;">Studio Gallery</h2>
+                <p style="color: #ccc;">Explore our versatile studio spaces and see the incredible work created at Kitau</p>
+            </div>
+            <div class="studio-gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Studio Shot 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Studio Shot 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Studio Shot 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Studio Shot 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Studio Shot 5">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Studio Shot 6">
+                </div>
+            </div>
+            <a href="#" class="view-more-btn">View More</a>
+        </div>
+    </section>
+
+    <!-- NEW: Packages Section with Yellow Lines -->
+    <section class="studio-section" id="packages">
+        <div class="studio-container">
+            <div class="studio-content" style="text-align: center;">
+                <h2>Studio Packages</h2>
+                <p>We offer flexible packages to suit all your photography needs</p>
+            </div>
+            <div class="packages-container">
+                <div class="package-row">
+                    <div class="package-name">
+                        <h3>Basic Session</h3>
+                        <div class="price">$199 <span>/ 2 hours</span></div>
+                    </div>
+                    <div class="package-details">
+                        <ul class="package-features">
+                            <li><i class="fas fa-check-circle"></i> Studio rental for 2 hours</li>
+                            <li><i class="fas fa-check-circle"></i> Basic lighting setup</li>
+                            <li><i class="fas fa-check-circle"></i> 1 backdrop choice</li>
+                            <li><i class="fas fa-check-circle"></i> Access to changing room</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="package-row">
+                    <div class="package-name">
+                        <h3>Standard Session</h3>
+                        <div class="price">$349 <span>/ 4 hours</span></div>
+                    </div>
+                    <div class="package-details">
+                        <ul class="package-features">
+                            <li><i class="fas fa-check-circle"></i> Studio rental for 4 hours</li>
+                            <li><i class="fas fa-check-circle"></i> Professional lighting setup</li>
+                            <li><i class="fas fa-check-circle"></i> Up to 3 backdrop changes</li>
+                            <li><i class="fas fa-check-circle"></i> Equipment assistance</li>
+                            <li><i class="fas fa-check-circle"></i> Changing room & lounge access</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="package-row">
+                    <div class="package-name">
+                        <h3>Premium Session</h3>
+                        <div class="price">$599 <span>/ 8 hours</span></div>
+                    </div>
+                    <div class="package-details">
+                        <ul class="package-features">
+                            <li><i class="fas fa-check-circle"></i> Full-day studio rental (8 hours)</li>
+                            <li><i class="fas fa-check-circle"></i> Advanced lighting setups</li>
+                            <li><i class="fas fa-check-circle"></i> Unlimited backdrop changes</li>
+                            <li><i class="fas fa-check-circle"></i> Equipment assistance</li>
+                            <li><i class="fas fa-check-circle"></i> Full amenities access</li>
+                            <li><i class="fas fa-check-circle"></i> Optional add-ons available</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Booking Form with Grid Layout -->
+    <section class="studio-section" id="booking">
+        <div class="studio-container">
+            <div class="booking-grid">
+                <div class="booking-info">
+                    <h2>Book Our Studio</h2>
+                    <p>Ready to create something amazing? Book our studio space for your next photography session, video shoot, or creative project.</p>
+                    <p>Our team will ensure you have everything you need for a successful shoot.</p>
+                    <ul>
+                        <li><i class="fas fa-calendar-check"></i> Flexible booking options</li>
+                        <li><i class="fas fa-clock"></i> 24/7 availability</li>
+                        <li><i class="fas fa-tools"></i> Full equipment support</li>
+                        <li><i class="fas fa-concierge-bell"></i> Professional assistance available</li>
+                    </ul>
+                </div>
+                <div class="booking-form">
+                    <h2>Reservation Request</h2>
+                    <form id="studio-booking-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="name">Full Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="package">Package</label>
+                                <select id="package" name="package" required>
+                                    <option value="">Select a package</option>
+                                    <option value="basic">Basic Session - $199</option>
+                                    <option value="standard">Standard Session - $349</option>
+                                    <option value="premium">Premium Session - $599</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="date">Preferred Date</label>
+                                <input type="text" id="date" name="date" placeholder="Select date" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Preferred Time</label>
+                                <div class="time-picker">
+                                    <select id="time-hour" name="time-hour" required>
+                                        <option value="">Hour</option>
+                                        <option value="09">09</option>
+                                        <option value="10">10</option>
+                                        <option value="11">11</option>
+                                        <option value="12">12</option>
+                                        <option value="13">13</option>
+                                        <option value="14">14</option>
+                                        <option value="15">15</option>
+                                        <option value="16">16</option>
+                                        <option value="17">17</option>
+                                    </select>
+                                    <select id="time-minute" name="time-minute" required>
+                                        <option value="">Minute</option>
+                                        <option value="00">00</option>
+                                        <option value="30">30</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="people">Number of People</label>
+                                <div class="number-input">
+                                    <button type="button" class="number-btn" id="decrement">-</button>
+                                    <input type="text" id="people" name="people" value="1" min="1" max="20" readonly>
+                                    <button type="button" class="number-btn" id="increment">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="message">Special Requests</label>
+                                <textarea id="message" name="message" rows="4"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-book">Request Booking</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipment Section -->
+    <section class="studio-section" id="equipment">
+        <div class="studio-container">
+            <div class="studio-content" style="text-align: center;">
+                <h2>Professional Equipment</h2>
+                <p>We provide top-of-the-line equipment to ensure your shoot is a success</p>
+            </div>
+            <div class="equipment-grid">
+                <div class="equipment-item">
+                    <div class="equipment-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Camera Bodies</h3>
+                    <p>Canon EOS R5, Sony A7R IV</p>
+                </div>
+                <div class="equipment-item">
+                    <div class="equipment-icon">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                    </div>
+                    <h3>Lenses</h3>
+                    <p>Wide selection of prime & zoom lenses</p>
+                </div>
+                <div class="equipment-item">
+                    <div class="equipment-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Lighting</h3>
+                    <p>Profoto B10 & B1X strobes</p>
+                </div>
+                <div class="equipment-item">
+                    <div class="equipment-icon">
+                        <i class="fas fa-th"></i>
+                    </div>
+                    <h3>Backdrops</h3>
+                    <p>Various colors and textures</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="studio-section" id="testimonials" style="background-color: #f9f9f9;">
+        <div class="studio-container">
+            <div class="studio-content" style="text-align: center;">
+                <h2>Client Testimonials</h2>
+                <p>See what our clients have to say about their experience at Kitau Studio</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-item">
+                    <p class="testimonial-text">Kitau Studio provided the perfect space for our fashion shoot. The natural light was incredible, and the equipment was top-notch. Will definitely be booking again!</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sarah Johnson">
+                        <div>
+                            <h4>Sarah Johnson</h4>
+                            <p>Fashion Photographer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <p class="testimonial-text">I've used many studios in the city, but Kitau stands out for its professionalism and excellent facilities. The team went above and beyond to accommodate our needs.</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                        <div>
+                            <h4>Michael Chen</h4>
+                            <p>Commercial Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Hero Slideshow
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.studio-hero-slide');
+            let currentSlide = 0;
+            
+            function nextSlide() {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
+            
+            setInterval(nextSlide, 5000);
+            
+            // Date Picker
+            flatpickr("#date", {
+                minDate: "today",
+                dateFormat: "Y-m-d",
+            });
+            
+            // Number Input
+            const peopleInput = document.getElementById('people');
+            document.getElementById('increment').addEventListener('click', function() {
+                let value = parseInt(peopleInput.value);
+                if (value < 20) {
+                    peopleInput.value = value + 1;
+                }
+            });
+            
+            document.getElementById('decrement').addEventListener('click', function() {
+                let value = parseInt(peopleInput.value);
+                if (value > 1) {
+                    peopleInput.value = value - 1;
+                }
+            });
+            
+            // Form Submission
+            document.getElementById('studio-booking-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your booking request! We will contact you shortly to confirm your reservation.');
+                this.reset();
+            });
+            
+            // Gallery Animation
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            function checkGalleryVisibility() {
+                galleryItems.forEach(item => {
+                    const position = item.getBoundingClientRect();
+                    if (position.top < window.innerHeight - 100) {
+                        item.classList.add('visible');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', checkGalleryVisibility);
+            checkGalleryVisibility(); // Initial check
+        });
+    </script>
+</body>
+</html>
